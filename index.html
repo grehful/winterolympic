@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a2e">
+  <title>Winter Olympic</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="shared/css/common.css">
+  <style>
+    .hub { max-width: 560px; width: 100%; margin: 0 auto; }
+    .hub-head { text-align: center; padding: 20px 0 8px; position: relative; }
+    .hub-head .flakes { position: absolute; inset: 0; pointer-events: none; font-size: 14px; opacity: 0.5; letter-spacing: 30px; overflow: hidden; white-space: nowrap; }
+    .rings { font-size: 15px; letter-spacing: 4px; }
+    .rings span { display: inline-block; width: 22px; height: 22px; border: 4px solid; border-radius: 50%; margin: 0 -3px; }
+    .hub-head h1 { font-size: 30px; margin: 10px 0 4px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .game-card {
+      display: flex; flex-direction: column; gap: 6px; padding: 18px 14px; min-height: 140px;
+      background: var(--panel); border-radius: var(--radius); color: var(--text); text-decoration: none;
+    }
+    .game-card:active { transform: scale(0.97); }
+    .game-card .icon { font-size: 40px; }
+    .game-card .name { font-size: 19px; font-weight: 800; }
+    .game-card .desc { font-size: 13px; color: var(--muted); }
+    .game-card.soon { opacity: 0.45; pointer-events: none; }
+    .olympic-btn {
+      display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 16px 18px;
+      border-radius: var(--radius); text-decoration: none; color: #06202f;
+      background: linear-gradient(135deg, #bae6fd, #38bdf8);
+    }
+    .olympic-btn:active { transform: scale(0.98); }
+    .olympic-btn .icon { font-size: 42px; }
+    .olympic-btn .name { font-size: 21px; font-weight: 800; display: block; }
+    .olympic-btn .desc { font-size: 13px; opacity: 0.8; }
+    .records-btn {
+      display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 14px 18px;
+      border-radius: var(--radius); background: var(--panel); color: var(--text);
+      text-decoration: none; font-size: 18px; font-weight: 800;
+    }
+    .records-btn .muted { font-size: 13px; font-weight: 600; }
+    .records-btn:active { transform: scale(0.98); }
+    .credits {
+      margin-top: 24px; padding: 16px; border-radius: var(--radius);
+      background: var(--panel); text-align: center;
+    }
+    .credits-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 2px; margin-bottom: 8px; }
+    .credit { display: flex; justify-content: center; align-items: baseline; gap: 10px; padding: 3px 0; }
+    .credit span { font-size: 13px; color: var(--muted); font-style: italic; min-width: 90px; text-align: right; }
+    .credit b { font-size: 17px; min-width: 90px; text-align: left; }
+    .tip { margin-top: 20px; font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="hub">
+      <header class="hub-head">
+        <div class="flakes">❄ ❅ ❆ ❄ ❅ ❆ ❄ ❅ ❆ ❄</div>
+        <div class="rings">
+          <span style="border-color:#0081c8"></span><span style="border-color:#fcb131"></span><span style="border-color:#e5e7eb"></span><span style="border-color:#00a651"></span><span style="border-color:#ee334e"></span>
+        </div>
+        <h1>Winter Olympic</h1>
+        <div class="muted">종목을 골라 주세요 ❄️</div>
+      </header>
+      <a class="olympic-btn" href="olympic/" id="olympicBtn">
+        <span class="icon">🏅</span>
+        <span><span class="name" id="olympicName">올림픽 모드</span><span class="desc">나라를 골라 여러 종목으로 메달 경쟁! 나라마다 강한 종목이 달라요</span></span>
+      </a>
+      <a class="records-btn" href="records/">📋 기록실 <span class="muted">종목별·선수별 최고 기록</span></a>
+      <nav class="grid" id="grid"></nav>
+      <footer class="credits">
+        <div class="credits-title">만든 사람들</div>
+        <div class="credit"><span>Designed By</span><b>조원상</b></div>
+        <div class="credit"><span>Inspired By</span><b>연준, 연서</b></div>
+      </footer>
+      <p class="tip muted" id="tip">크롬 메뉴 ⋮ → <b>홈 화면에 추가</b>를 누르면 앱처럼 전체화면으로 즐길 수 있어요.</p>
+    </div>
+  </main>
+  <script src="shared/js/games.js"></script>
+  <script src="shared/js/device.js"></script>
+  <script>
+    document.getElementById('grid').innerHTML = SO.GAMES.map(function (g) {
+      return '<a class="game-card' + (g.ready ? '' : ' soon') + '" href="' + (g.ready ? 'games/' + g.id + '/' : '#') + '">' +
+        '<span class="icon">' + g.icon + '</span><span class="name">' + g.name + '</span><span class="desc">' + g.desc + '</span></a>';
+    }).join('');
+    try {
+      var sess = JSON.parse(localStorage.getItem('wo:olympic') || 'null');
+      if (sess && sess.events && sess.events.some(function (e) { return !(sess.results || {})[e]; })) {
+        document.getElementById('olympicName').textContent = '올림픽 모드 (이어하기)';
+      }
+    } catch (e) { /* 무시 */ }
+    if (SO.isApp) document.getElementById('tip').remove();
+    SO.registerSW('sw.js');
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* 아이스하키 슛아웃 전용 (공통은 shared/css/game.css) */
+.pad-stick { background: radial-gradient(circle at 50% 70%, #1e3a5f, #12263f); position: relative; overflow: hidden; }
+.pad-stick.active { filter: brightness(1.2); }
+.stick-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 30px; opacity: 0.4; pointer-events: none; }
+.stick-up { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 30px; opacity: 0.5; pointer-events: none; }

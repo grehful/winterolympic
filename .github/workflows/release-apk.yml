@@ -1,0 +1,28 @@
+# apk/ 의 설치 파일이 바뀌면 GitHub 릴리스로 올린다.
+# 버전마다 파일 이름이 달라서(winterolympic-0.2.0.apk) 폰에 예전 파일이 있어도 겹치지 않는다.
+#   최신 버전 페이지: https://github.com/grehful/winterolympic/releases/latest
+name: Release APK
+on:
+  push:
+    paths: ['apk/**', '.github/workflows/release-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -o 'versionName="[^"]*"' android/AndroidManifest.xml | cut -d'"' -f2)
+          mkdir dist
+          cp apk/winterolympic.apk "dist/winterolympic-$VER.apk"
+          cp apk/winterolympic.zip "dist/winterolympic-$VER.zip"
+          gh release delete latest --yes --cleanup-tag || true
+          gh release delete "v$VER" --yes --cleanup-tag || true
+          gh release create "v$VER" dist/* --target "$GITHUB_SHA" --latest \
+            --title "윈터올림픽 $VER" \
+            --notes "winterolympic-$VER.apk 를 눌러 받아 설치하세요. APK가 안 받아지면 .zip 을 받아 내 파일에서 압축을 풀고 설치하세요."

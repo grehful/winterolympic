@@ -1,0 +1,2 @@
+/* 스키점프 전용 (공통은 shared/css/game.css) */
+.pad-hold small, .pad-jump small { white-space: nowrap; }

@@ -1,0 +1,5 @@
+/* 모굴 스키 전용 (공통은 shared/css/game.css) */
+.pad-trick.ready .spin-ring { border-color: rgba(253, 224, 71, 0.9); border-style: solid; }
+.pad-trick.ready { box-shadow: 0 0 22px rgba(253,224,71,.6); }
+.trick-arrows { position: absolute; inset: 0; pointer-events: none; font-size: 22px; opacity: 0.6; }
+.trick-arrows span { position: absolute; transform: translate(-50%, -50%); }

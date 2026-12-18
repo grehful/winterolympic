@@ -1,0 +1,2 @@
+/* 하프파이프 전용 (공통은 shared/css/game.css) */
+#stage { touch-action: none; }

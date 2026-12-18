@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a2e">
+  <title>알파인 대회전</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/css/common.css">
+  <link rel="stylesheet" href="../../shared/css/game.css">
+  <link rel="stylesheet" href="alpine.css">
+</head>
+<body>
+  <!-- 1. 플레이어 설정 -->
+  <div id="setup" class="screen"></div>
+
+  <!-- 2. 경기 화면 -->
+  <div id="game" class="game no-select hidden two-pads">
+    <header class="hud">
+      <div class="hud-player"><span class="dot" id="hudDot"></span><span id="hudName"></span></div>
+      <div class="hud-info"><span id="hudAttempt"></span><span id="hudBest"></span></div>
+    </header>
+
+    <div class="stage" id="stage">
+      <canvas id="canvas"></canvas>
+
+      <div class="meters">
+        <div class="meter"><div class="meter-label">시속</div><div class="meter-value"><span id="speed">0.0</span><small>km/h</small></div></div>
+        <div class="meter"><div class="meter-label">게이트</div><div class="meter-value"><span id="gate">0/18</span><small></small></div></div>
+      </div>
+
+      <div class="banner hidden" id="banner"></div>
+
+      <!-- 차례 안내 -->
+      <div class="panel hidden" id="intro">
+        <div class="intro-turn" id="introTurn"></div>
+        <div class="intro-name" id="introName"></div>
+        <ol class="howto">
+          <li><b>◀ / ▶</b> 버튼을 누르고 있는 동안 그쪽으로 돌아요. 떼면 그 방향 그대로 미끄러져요</li>
+          <li>똑바로 내려갈수록 빨라지고, 꺾을수록 느려져요</li>
+          <li><b style="color:#f87171">빨강</b>·<b style="color:#60a5fa">파랑</b> 깃발 문 사이를 통과! 놓치면 <b class="red">+3초</b>, 깃대에 부딪히면 감속</li>
+          <li>노란 점선이 다음 게이트예요. 런 기록 합계로 순위</li>
+        </ol>
+        <button type="button" class="btn btn-primary btn-block" id="introGo">준비 완료</button>
+      </div>
+
+      <!-- 시기 결과 -->
+      <div class="panel hidden" id="result">
+        <div class="result-dist" id="resDist"></div>
+        <div class="result-badge hidden" id="resBadge">개인 최고!</div>
+        <div class="result-detail" id="resDetail"></div>
+        <table class="ranking mini" id="resTable"></table>
+        <button type="button" class="btn btn-primary btn-block" id="resNext"></button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="pad pad-ice" id="leftBtn"><span class="pad-icon">◀</span><span>왼쪽</span><small>누르고 있기</small></button>
+      <button type="button" class="pad pad-ice" id="rightBtn"><span class="pad-icon">▶</span><span>오른쪽</span><small>누르고 있기</small></button>
+    </div>
+  </div>
+
+  <!-- 3. 최종 결과 -->
+  <div id="final" class="screen hidden">
+    <div class="setup">
+      <h1 class="setup-title">🏆 최종 결과</h1>
+      <div class="card"><table class="ranking" id="finalTable"></table></div>
+      <button type="button" class="btn btn-primary btn-block" id="againBtn">같은 선수로 다시 하기</button>
+      <button type="button" class="btn btn-block" id="setupBtn">선수 다시 정하기</button>
+      <a class="btn btn-ghost btn-block" href="../../">종목 선택으로</a>
+    </div>
+  </div>
+
+  <script src="../../shared/js/device.js"></script>
+  <script src="../../shared/js/players.js"></script>
+  <script src="../../shared/js/countries.js"></script>
+  <script src="../../shared/js/olympic.js"></script>
+  <script src="../../shared/js/records.js"></script>
+  <script src="../../shared/js/kit.js"></script>
+  <script src="../../shared/js/athlete.js"></script>
+  <script src="alpine.js"></script>
+</body>
+</html>

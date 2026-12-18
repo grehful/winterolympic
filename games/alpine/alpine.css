@@ -1,0 +1,2 @@
+/* 알파인 대회전 전용 (공통은 shared/css/game.css) */
+.pad.pressed { transform: scale(0.94); filter: brightness(1.25); }

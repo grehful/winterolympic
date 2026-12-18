@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a2e">
+  <title>모굴 스키</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/css/common.css">
+  <link rel="stylesheet" href="../../shared/css/game.css">
+  <link rel="stylesheet" href="moguls.css">
+</head>
+<body>
+  <!-- 1. 플레이어 설정 -->
+  <div id="setup" class="screen"></div>
+
+  <!-- 2. 경기 화면 -->
+  <div id="game" class="game no-select hidden two-pads">
+    <header class="hud">
+      <div class="hud-player"><span class="dot" id="hudDot"></span><span id="hudName"></span></div>
+      <div class="hud-info"><span id="hudAttempt"></span><span id="hudBest"></span></div>
+    </header>
+
+    <div class="stage" id="stage">
+      <canvas id="canvas"></canvas>
+
+      <div class="meters">
+        <div class="meter"><div class="meter-label">시속</div><div class="meter-value"><span id="speed">0.0</span><small>km/h</small></div></div>
+        <div class="meter"><div class="meter-label">턴 점수</div><div class="meter-value"><span id="turns">0.0</span><small>/ 60</small></div></div>
+      </div>
+
+      <div class="banner hidden" id="banner"></div>
+
+      <!-- 차례 안내 -->
+      <div class="panel hidden" id="intro">
+        <div class="intro-turn" id="introTurn"></div>
+        <div class="intro-name" id="introName"></div>
+        <ol class="howto">
+          <li>범프(눈 언덕)마다 <b>흡수</b> 탭! 노란 원이 줄어들어 범프 꼭대기에 닿는 순간에 맞추기</li>
+          <li>퍼펙트면 빨라지고, 늦거나 놓치면 튕겨서 느려져요</li>
+          <li>점프대에서 뜨면 오른쪽 <b>트릭 판</b>을 스와이프: <b>↑ 백플립 · ←/→ 360 · ↓ 그랩</b>. 착지 전에 못 끝내면 <b class="red">넘어짐</b></li>
+          <li>착지 순간 흡수를 누르면 깔끔한 착지. 점수 = 턴 60 + 공중 20 + 시간 20</li>
+        </ol>
+        <button type="button" class="btn btn-primary btn-block" id="introGo">준비 완료</button>
+      </div>
+
+      <!-- 시기 결과 -->
+      <div class="panel hidden" id="result">
+        <div class="result-dist" id="resDist"></div>
+        <div class="result-badge hidden" id="resBadge">개인 최고!</div>
+        <div class="result-detail" id="resDetail"></div>
+        <table class="ranking mini" id="resTable"></table>
+        <button type="button" class="btn btn-primary btn-block" id="resNext"></button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="pad pad-ice" id="absorbBtn"><span class="pad-icon">⬇</span><span>흡수</span><small>범프마다 탭</small></button>
+      <div class="pad pad-spin pad-trick" id="trickPad"><div class="spin-ring"></div><div class="trick-arrows"><span style="left:50%;top:14%">↑</span><span style="left:14%;top:50%">←</span><span style="left:86%;top:50%">→</span><span style="left:50%;top:86%">↓</span></div><div class="spin-text"><span>트릭</span><small>공중에서 스와이프</small></div></div>
+    </div>
+  </div>
+
+  <!-- 3. 최종 결과 -->
+  <div id="final" class="screen hidden">
+    <div class="setup">
+      <h1 class="setup-title">🏆 최종 결과</h1>
+      <div class="card"><table class="ranking" id="finalTable"></table></div>
+      <button type="button" class="btn btn-primary btn-block" id="againBtn">같은 선수로 다시 하기</button>
+      <button type="button" class="btn btn-block" id="setupBtn">선수 다시 정하기</button>
+      <a class="btn btn-ghost btn-block" href="../../">종목 선택으로</a>
+    </div>
+  </div>
+
+  <script src="../../shared/js/device.js"></script>
+  <script src="../../shared/js/players.js"></script>
+  <script src="../../shared/js/countries.js"></script>
+  <script src="../../shared/js/olympic.js"></script>
+  <script src="../../shared/js/records.js"></script>
+  <script src="../../shared/js/kit.js"></script>
+  <script src="../../shared/js/stadium.js"></script>
+  <script src="../../shared/js/athlete.js"></script>
+  <script src="../../shared/js/flick.js"></script>
+  <script src="moguls.js"></script>
+</body>
+</html>
